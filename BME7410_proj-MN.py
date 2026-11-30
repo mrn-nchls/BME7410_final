@@ -113,7 +113,7 @@ plt.show()
 # endregion
 
 # region Q1 Estimating Kinetic Coeffs (nonlinear LSQ)
-# fitting across all 4 dev runs/sensor
+#fitting across all 4 dev runs/sensor
 fits = []
 for sensor_id, sensor_rows in response_dev.groupby('sensor_id'):
     runs = []
@@ -125,7 +125,6 @@ for sensor_id, sensor_rows in response_dev.groupby('sensor_id'):
     # residuals = (simulated R - observed R), stacked over all 4 runs
     def residuals(p):
         kon, koff, rmax = p
-        # diffs = [RK2(kon, koff, rmax, c_arr) - r_obs for c_arr, r_obs in runs]
         diffs = []
         for c_arr, r_obs in runs:
             r_sim = RK2(kon, koff, rmax, c_arr)
@@ -328,7 +327,6 @@ for sensor_id, g in val.groupby('sensor_id'):
         for j in range(len(starts)):
             if starts[j] <= fine_t[i] < ends[j]:
                 c_fine[i] = concs[j]
-#c[(times >= s['start_s']) & (times < s['end_s'])] = s['concentration_nM']
 
     r_fine = RK2(kon, koff, rmax, c_fine)
     r_pred = np.interp(t, fine_t, r_fine) # sample prediction at the 10 s points
